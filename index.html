@@ -3,7 +3,9 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23b829ff'/%3E%3Cstop offset='100%25' stop-color='%2300e5ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='38' fill='none' stroke='url(%23g)' stroke-width='6'/%3E%3Cpath d='M 35 30 h 30 v 8 L 47 62 h 18 v 8 h -30 v -8 L 53 38 h -18 Z' fill='url(%23g)'/%3E%3C/svg%3E">
     <title>Acelerando o poder da IA | Premium Landing Pages</title>
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,6 +30,29 @@
 
     <!-- Navbar -->
     <header class="header">
+        <a href="#home" class="logo-link" aria-label="Home">
+            <svg class="logo-svg" viewBox="0 0 100 100" width="56" height="56">
+                <defs>
+                    <linearGradient id="neonZGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#b829ff" />
+                        <stop offset="100%" stop-color="#00e5ff" />
+                    </linearGradient>
+                    <filter id="neonZGlow" x="-30%" y="-30%" width="160%" height="160%">
+                        <feGaussianBlur stdDeviation="3" result="blur1" />
+                        <feGaussianBlur stdDeviation="6" result="blur2" />
+                        <feMerge>
+                            <feMergeNode in="blur2" />
+                            <feMergeNode in="blur1" />
+                            <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                    </filter>
+                </defs>
+                <circle cx="50" cy="50" r="38" fill="none" stroke="url(#neonZGradient)" stroke-width="4"
+                    filter="url(#neonZGlow)" />
+                <path d="M 35 30 h 30 v 8 L 47 62 h 18 v 8 h -30 v -8 L 53 38 h -18 Z" fill="url(#neonZGradient)"
+                    filter="url(#neonZGlow)" />
+            </svg>
+        </a>
         <button class="menu-toggle" aria-label="Toggle menu">
             <span class="hamburger"></span>
         </button>

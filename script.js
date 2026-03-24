@@ -95,7 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     problemaTl
-        .to(".giant-word", { scale: 40, opacity: 0, duration: 2, ease: "power3.in" }) // Palavra cresce ate sumir
+        .to(".giant-word", { scale: window.innerWidth < 768 ? 8 : 40, opacity: 0, duration: 2, ease: "power3.in" }) // Palavra cresce ate sumir
         .to(".reveal-text", { opacity: 1, scale: 1, duration: 2, ease: "power2.out" }, "-=1.5"); // Texto entra logo em seguida
 
     // Efeito Asymétrico "Solução" (Sticky Scroll com opacity trigger)
@@ -111,82 +111,73 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // Timeline Vertical (Como Funciona)
-    const timelineSteps = gsap.utils.toArray('.timeline-step');
-    
-    // Anima a barra central descendo (se existir em telas grandes)
-    if(window.innerWidth > 768) {
+    // --- 3. RESPONSIVE GSAP SCROLL (MATCHMEDIA) ---
+    let mm = gsap.matchMedia();
+
+    mm.add("(min-width: 769px)", () => {
+        // Timeline Vertical Progress Bar
         gsap.to('.timeline-progress', {
-            height: "100%",
-            ease: "none",
-            scrollTrigger: {
-                trigger: ".timeline-container",
-                start: "top 50%",
-                end: "bottom 80%",
-                scrub: 1
-            }
+            height: "100%", ease: "none",
+            scrollTrigger: { trigger: ".timeline-container", start: "top 50%", end: "bottom 80%", scrub: 1 }
         });
-    }
 
-    timelineSteps.forEach((step, i) => {
-        gsap.fromTo(step,
-            { opacity: 0, y: 50 },
-            {
-                opacity: 1,
-                y: 0,
-                duration: 0.8,
-                ease: "power2.out",
-                scrollTrigger: {
-                    trigger: step,
-                    start: "top 75%",
-                    onEnter: () => step.classList.add('active'),
-                    onLeaveBack: () => step.classList.remove('active')
-                }
-            }
-        );
-    });
+        // Timeline Desktop Nodes
+        const timelineSteps = gsap.utils.toArray('.timeline-step');
+        timelineSteps.forEach((step, i) => {
+            gsap.fromTo(step, 
+                { opacity: 0, y: 50 }, 
+                { opacity: 1, y: 0, duration: 0.8, ease: "power2.out", scrollTrigger: { trigger: step, start: "top 85%", onEnter: () => step.classList.add('active'), onLeaveBack: () => step.classList.remove('active') } }
+            );
+        });
 
-    // Horizontal Scroll Portfolio Pin
-    if (window.innerWidth > 768) {
+        // Horizontal Scroll Portfolio Pin
         const sections = gsap.utils.toArray(".port-panel");
-        
         let tl = gsap.timeline({
             scrollTrigger: {
-                trigger: ".horizontal-portfolio",
-                pin: true,
-                scrub: 1,
+                trigger: ".horizontal-portfolio", pin: true, scrub: 1,
                 end: () => "+=" + document.querySelector(".horizontal-portfolio").offsetWidth * 2
             }
         });
-        
-        tl.to(sections, {
-            xPercent: -100 * (sections.length - 1),
-            ease: "none"
-        });
-    }
+        tl.to(sections, { xPercent: -100 * (sections.length - 1), ease: "none" });
 
-    // --- 3. LAPTOP 3D SCROLL ANIMATION (SLOWED DOWN & PINNED, HIGHER ON Y-AXIS) ---
-    const laptop = document.getElementById('laptop-obj');
-    if(laptop) {
-        gsap.fromTo(laptop,
-            { rotateX: 25, rotateY: -45, rotateZ: 10, y: 50, scale: 0.8 },
-            {
-                rotateX: -5,
-                rotateY: 25,
-                rotateZ: -5,
-                y: -150, /* Eleva absurdamente o mockup para as posições superiores */
-                scale: 1.25, /* Incrementa o tamanho para ficar bem nítido */
-                ease: "none",
-                scrollTrigger: {
-                    trigger: ".diferencial",
-                    start: "top top", // Começa quando a seção bate no topo
-                    end: "+=2200", // Fica travado por 2200px (muito lento e agradável)
-                    pin: true, // Trava a tela pro usuário admirar a renderização
-                    scrub: 1 // Animação atrelada a rolagem suave
+        // Laptop 3D Desktop
+        const laptop = document.getElementById('laptop-obj');
+        if(laptop) {
+            gsap.fromTo(laptop,
+                { rotateX: 25, rotateY: -45, rotateZ: 10, y: 50, scale: 0.8 },
+                {
+                    rotateX: -5, rotateY: 25, rotateZ: -5, y: -150, scale: 1.25, ease: "none",
+                    scrollTrigger: { trigger: ".diferencial", start: "top top", end: "+=2200", pin: true, scrub: 1 }
                 }
-            }
-        );
-    }
+            );
+        }
+    });
+
+    mm.add("(max-width: 768px)", () => {
+        // Safe Mobile Timeline animation (Y-axis only to prevent X-scroll bugs)
+        const timelineStepsMobile = gsap.utils.toArray('.timeline-step');
+        timelineStepsMobile.forEach((step, i) => {
+            gsap.fromTo(step,
+                { opacity: 0, y: 40 },
+                {
+                    opacity: 1, y: 0, duration: 0.8, ease: "power2.out",
+                    scrollTrigger: { trigger: step, start: "top 85%", onEnter: () => step.classList.add('active'), onLeaveBack: () => step.classList.remove('active') }
+                }
+            );
+        });
+
+        // Safe Mobile 3D Laptop (Rotation only. Scale is locked cleanly in CSS!)
+        const laptop = document.getElementById('laptop-obj');
+        if(laptop) {
+            gsap.fromTo(laptop,
+                { rotateX: 10, rotateY: 0, rotateZ: 0, y: 0 },
+                {
+                    rotateX: 3, rotateY: 15, rotateZ: 0, y: 0, ease: "none",
+                    scrollTrigger: { trigger: ".diferencial", start: "top 30%", end: "+=800", pin: true, scrub: 1 }
+                }
+            );
+        }
+    });
 
     // CTA Pulse infinito
     gsap.to(".gsap-pulse", {

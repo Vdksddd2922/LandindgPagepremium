@@ -90,8 +90,19 @@ body {
 /* Header & Menu */
 .header {
     position: fixed; top: 0; left: 0; width: 100%; padding: 2rem 4rem;
-    display: flex; justify-content: flex-end; align-items: center; z-index: 1000;
+    display: flex; justify-content: space-between; align-items: center; z-index: 1000;
     pointer-events: none;
+    /* Removed background/blur */
+}
+.logo-link {
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: auto; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.logo-link:hover {
+    transform: scale(1.05);
+}
+.logo-svg {
+    display: block;
 }
 .menu-toggle {
     background: rgba(15,15,18,0.7); backdrop-filter: blur(12px); border: 1px solid var(--surface-border);
@@ -128,19 +139,19 @@ body {
 .full-screen-menu a:hover { color: var(--accent-color); }
 
 /* Globals Sections */
-.section { position: relative; padding: 12rem 0; min-height: 80vh; display: flex; flex-direction: column; justify-content: center; }
+.section { position: relative; padding: 10rem 0; min-height: 80vh; display: flex; flex-direction: column; justify-content: center; }
 
 /* ======== HERO ======== */
-.hero { position: relative; width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.hero { position: relative; width: 100vw; height: 100svh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .unicorn-bg-container { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .unicorn-bg-container [data-us-project] { width: 100vw !important; height: calc(100vh + 150px) !important; max-width: none !important; max-height: none !important; position: absolute !important; top: 0 !important; left: 0 !important; margin: 0 !important; padding: 0 !important; }
 .unicorn-bg-container a[href^="https://unicorn.studio"] { display: none !important; visibility: hidden !important; opacity: 0 !important; }
 
 .hero-content {
     text-align: center; z-index: 10; display: flex; flex-direction: column; align-items: center;
-    gap: 1.5rem; max-width: 900px; padding: 0 2rem; margin-top: -2rem;
+    gap: 1.5rem; width: 100%; max-width: 900px; padding: 6rem 1rem 0 1rem; margin-top: 0;
 }
-.hero-title { font-size: clamp(3rem, 6vw, 6.5rem); font-weight: 700; line-height: 1.05; letter-spacing: -3px; color: #fcfcfc; }
+.hero-title { font-size: clamp(3rem, 6vw, 6.5rem); font-weight: 700; line-height: 1.1; letter-spacing: -3px; color: #fcfcfc; }
 .hero-subtitle { font-size: 1.25rem; color: var(--text-secondary); max-width: 650px; line-height: 1.5; font-weight: 400; }
 .hero-cta { display: flex; align-items: center; gap: 2.5rem; margin-top: 1.5rem; }
 
@@ -254,15 +265,20 @@ body {
 .card-glass-info span { color: var(--accent-color); font-family: 'Fira Code', monospace; font-size: 0.9rem; }
 
 /* ======== DIFERENCIAL (3D LAPTOP & PARTICLES) ======== */
-.diferencial { min-height: 110vh; overflow: hidden; position: relative; }
+.diferencial { min-height: 90vh; overflow: hidden; position: relative; padding-top: 2rem; padding-bottom: 5rem; }
 #diferencial-canvas { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0.4; }
-.diferencial-flex { align-items: center; gap: 4rem; z-index: 10; padding-top: 10vh; }
-.diferencial-text { flex: 1.2; }
+.diferencial-flex { align-items: flex-start; gap: 4rem; z-index: 10; padding-top: 0; margin-top: -2rem; }
+.diferencial-text { flex: 1.2; padding-top: 0; }
+.diferencial-text .massive-text {
+    font-size: clamp(2.8rem, 5vw, 4.5rem); /* Diminuído um pouco */
+    line-height: 1.05;
+    letter-spacing: -2px;
+}
 
 /* PURE CSS 3D LAPTOP */
 .laptop-wrapper {
     flex: 1; perspective: 1800px; display: flex; justify-content: center; align-items: center;
-    height: 600px;
+    height: 500px; padding-top: 4rem; /* Empurra o laptop um pouco para baixo, deixando o texto "mais para cima" relativo a ele */
 }
 .laptop-3d {
     width: 480px; height: 300px; position: relative;
@@ -336,20 +352,91 @@ body {
 }
 
 @media (max-width: 768px) {
-    .header { padding: 1.5rem 2rem; }
-    .hero-title { letter-spacing: -2px; }
-    .hero-subtitle { font-size: 1.1rem; }
-    .hero-cta { flex-direction: column; gap: 1rem; }
-    .glass-panel { padding: 2rem; }
-    .timeline-step { flex-direction: column !important; align-items: center; text-align: center !important; }
-    .step-content { width: 100%; padding: 2rem 0 0 0 !important; }
-    .timeline-track { display: none; }
-    .step-dot { display: none; }
+    /* RESET BODY TO PREVENT ANY CROP OR X-SCROLL (CROOKEDNESS) */
+    html, body { overflow-x: hidden !important; width: 100vw; max-width: 100%; }
+
+    .custom-cursor { display: none !important; }
+
+    /* HEADER & MENU */
+    .header { padding: 1rem 1.5rem; background: rgba(5, 5, 8, 0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    .logo-svg { width: 44px; height: 44px; }
     
-    .horizontal-portfolio { height: auto; }
-    .portfolio-container { width: 100vw; flex-direction: column; height: auto; gap: 2rem; padding: 5rem 0;}
-    .port-panel { width: 100vw; padding: 0 5%; height: auto; }
-    .port-card { width: 100%; height: 50vh; }
+    .full-screen-menu ul { margin-top: 4rem; padding: 0; }
+    .full-screen-menu li { margin: 1.5rem 0; }
+    .full-screen-menu a { font-size: 2.2rem; }
     
-    .laptop-3d { transform: scale(0.6) rotateX(15deg) rotateY(0deg) !important; }
+    /* SECTION BASICS */
+    .section { padding: 6rem 0; min-height: 80vh; overflow: hidden; }
+    
+    /* TYPOGRAPHY */
+    .huge-text { font-size: clamp(2rem, 8vw, 2.5rem); letter-spacing: -1px; }
+    .massive-text { font-size: clamp(2rem, 9vw, 2.8rem); letter-spacing: -1.5px; line-height: 1.1; }
+    .giant-word { font-size: clamp(2.8rem, 12vw, 4rem); }
+    .sub-text { font-size: 1rem; margin-top: 1rem; line-height: 1.5; }
+    
+    /* BUTTONS */
+    .btn { padding: 0.8rem 1.5rem; font-size: 1rem; }
+    .btn-huge { padding: 1rem 2rem; }
+    
+    /* HERO */
+    .hero { min-height: 100svh; height: 100svh; padding-top: 80px; }
+    .hero-content { 
+        width: 100%; max-width: 100%; padding: 0 1.5rem; 
+        margin: 0; align-items: center; justify-content: center; 
+    }
+    .hero-title { font-size: clamp(2.2rem, 10vw, 3.2rem); letter-spacing: -1px; line-height: 1.15; margin: 0; word-wrap: break-word; }
+    .hero-subtitle { font-size: 1.05rem; padding: 0; margin: 0; }
+    .hero-cta { flex-direction: column; gap: 1rem; width: 100%; padding: 0; margin-top: 1.5rem; }
+    
+    /* SOLUCAO */
+    .solucao-wrapper { flex-direction: column; gap: 2rem; padding: 0 1.5rem; width: 100%; }
+    .glass-panel { padding: 1.5rem; width: 100%; border-radius: 16px; margin: 0; }
+    
+    /* TIMELINE (CLEAN IPHONE VER) */
+    .como-funciona { padding-top: 4rem; }
+    .timeline-container { padding: 0 1.5rem; margin-top: 2rem; width: 100%; overflow: hidden;}
+    .timeline-track, .step-dot, .timeline-progress { display: none !important; }
+    
+    .timeline-step { 
+        flex-direction: column !important; 
+        align-items: flex-start !important; 
+        margin-bottom: 3rem; 
+        width: 100%; 
+        position: relative; 
+        padding-left: 1.5rem; 
+        border-left: 3px solid rgba(255,255,255,0.05); 
+        transition: border-color 0.4s ease;
+    }
+    .timeline-step.active { border-left-color: var(--accent-color); }
+    
+    .step-content { width: 100% !important; padding: 0 !important; text-align: left !important; }
+    .left-align, .right-align { text-align: left !important; padding: 0 !important; }
+    .step-content h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    
+    /* PORTFOLIO */
+    .horizontal-portfolio { height: auto; overflow: hidden; }
+    .portfolio-container { width: 100vw; flex-direction: column; height: auto; gap: 2rem; padding: 3rem 0;}
+    .port-panel { width: 100%; padding: 0 1.5rem; height: auto; text-align: left; }
+    .port-card { width: 100%; height: 35vh; border-radius: 16px; margin: 0; }
+    
+    /* DIFERENCIAL & LAPTOP */
+    .diferencial { padding-top: 4rem; padding-bottom: 4rem; min-height: 80vh; overflow: hidden; }
+    .diferencial-flex { flex-direction: column; align-items: center; text-align: center; gap: 2rem; margin: 0; padding: 0 1.5rem; width: 100%; }
+    .diferencial-text { padding: 0; width: 100%; }
+    
+    /* CSS controls laptop size completely to prevent GSAP overflows */
+    .laptop-wrapper { 
+        width: 100%;
+        height: 280px;
+        perspective: 1000px; 
+        margin-top: 1rem; 
+        overflow: visible; 
+        display: flex; align-items: flex-start; justify-content: center; 
+        padding: 0; 
+    }
+    .laptop-3d { 
+        margin: 0; 
+        transform: scale(0.6) !important; /* Forces strict size */
+        transform-origin: top center; 
+    }
 }
