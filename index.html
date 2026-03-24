@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acelerando o poder da IA | Premium Landing Pages</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font for Code in 3D Screen -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- GSAP Core & ScrollTrigger & ScrollTo -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="loading-state">
+
+    <!-- Magnetic Custom Cursor -->
+    <div class="custom-cursor"></div>
+
+    <!-- Navbar -->
+    <header class="header">
+        <button class="menu-toggle" aria-label="Toggle menu">
+            <span class="hamburger"></span>
+        </button>
+        <nav class="full-screen-menu">
+            <ul>
+                <li><a href="#problema">Visão</a></li>
+                <li><a href="#solucao">Arquitetura</a></li>
+                <li><a href="#como-funciona">Sinergia</a></li>
+                <li><a href="#portfolio">Arte</a></li>
+                <li><a href="#cta">Futuro</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="app-wrapper">
+
+        <!-- ====== HERO SECTION ====== -->
+        <section class="hero" id="home">
+            <div class="unicorn-bg-container">
+                <div style="width: 1440px; height: 900px" data-us-project="wYUGXJOzGaoavRPaOxQJ"></div>
+            </div>
+
+            <div class="hero-content">
+                <h1 class="hero-title gsap-hero">Accelerating the<br>power of AI.</h1>
+                <p class="hero-subtitle gsap-hero">Unlock your creative potential. Seamlessly generate,
+                    customize,<br>and perfect your designs with cutting-edge AI technology.</p>
+                <div class="hero-cta gsap-hero">
+                    <a href="#solucao" class="btn btn-primary">Get Started <span class="arrow">→</span></a>
+                    <a href="#problema" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="scroll-indicator gsap-hero">
+                <div class="mouse-body">
+                    <div class="mouse-wheel"></div>
+                </div>
+                <span style="font-size: 0.8rem; letter-spacing: 2px; opacity: 0.5;">SCROLL</span>
+            </div>
+        </section>
+
+        <!-- ====== 1. PROBLEMA (Apple Style Zoom Reveal) ====== -->
+        <section class="section problema" id="problema">
+            <div class="container reveal-wrapper">
+                <h1 class="giant-word">MUNDO.</h1>
+                <div class="reveal-text">
+                    <h2 class="massive-text text-white">O mundo digital ignora o que é comum.</h2>
+                    <h2 class="massive-text text-purple mt-sm">Designs genéricos custam conversões reais todos os dias.
+                    </h2>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== 2. SOLUÇÃO (Asymmetric Sticky Scroll) ====== -->
+        <section class="section solucao" id="solucao">
+            <div class="container solucao-wrapper">
+                <!-- Lado Esquerdo Fixado -->
+                <div class="solucao-sticky">
+                    <div class="sticky-content">
+                        <h2 class="huge-text gsap-fade-up">Arquitetura<br>visível.<br><span class="text-purple">De
+                                elite.</span></h2>
+                        <p class="sub-text mt-sm gsap-fade-up">Criamos landing pages que se recusam a ser ignoradas. Uma
+                            fusão letal entre performance extrema e minimalismo sofisticado.</p>
+                    </div>
+                </div>
+
+                <!-- Lado Direito Scrollável -->
+                <div class="solucao-scroll">
+                    <div class="glass-panel">
+                        <div class="panel-num">_01</div>
+                        <h3>Design Imersivo</h3>
+                        <p>Absolutamente zero templates. Construímos experiências visuais que hipnotizam visitantes e
+                            injetam autoridade instantânea na sua marca.</p>
+                    </div>
+                    <div class="glass-panel">
+                        <div class="panel-num">_02</div>
+                        <h3>Performance Absoluta</h3>
+                        <p>Cada milissegundo conta. Código enxuto, animações de alta fluidez a 60FPS e carregamento
+                            imediato que zera sua taxa de rejeição.</p>
+                    </div>
+                    <div class="glass-panel">
+                        <div class="panel-num">_03</div>
+                        <h3>Engenharia de Conversão</h3>
+                        <p>Mais do que estética, aplicamos neurodesign. Cada contraste, micro-interação e respiro é
+                            milimetricamente calculado para gerar leads.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== 3. COMO FUNCIONA (Vertical Glowing Timeline) ====== -->
+        <section class="section como-funciona" id="como-funciona">
+            <div class="container center-text mb-lg">
+                <h2 class="huge-text gsap-fade-up">Sinergia de<br>Processo</h2>
+            </div>
+
+            <div class="timeline-container">
+                <!-- Linha central apaga -->
+                <div class="timeline-track">
+                    <div class="timeline-progress"></div> <!-- GSAP aumenta a altura disso -->
+                </div>
+
+                <div class="timeline-step">
+                    <div class="step-dot"></div>
+                    <div class="step-content left-align">
+                        <div class="step-num">Fase I</div>
+                        <h3>Alinhamento Estratégico</h3>
+                        <p>Mergulho profundo na essência do seu negócio para decodificar como converter o seu cliente
+                            ideal.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-step reverse">
+                    <div class="step-dot"></div>
+                    <div class="step-content right-align">
+                        <div class="step-num">Fase II</div>
+                        <h3>Ateliê de Código</h3>
+                        <p>Drafting de interfaces, wireframes interativos e protótipos de altíssima fidelidade tomando
+                            forma.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-step">
+                    <div class="step-dot"></div>
+                    <div class="step-content left-align">
+                        <div class="step-num">Fase III</div>
+                        <h3>Implantação e Escala</h3>
+                        <p>Entrega da máquina de vendas devidamente comissionada. Acesso contínuo, monitoramento rápido,
+                            lucro.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== 4. PORTFÓLIO (Horizontal Scroll Pin) ====== -->
+        <section class="horizontal-portfolio" id="portfolio">
+            <div class="portfolio-container">
+                <!-- 1st Panel -->
+                <div class="port-panel text-panel">
+                    <h2 class="massive-text">Obras de<br><span class="text-purple">Arte.</span></h2>
+                    <p class="sub-text">Scrole para a direita e explore nossos ecossistemas visuais mais recentes.</p>
+                </div>
+
+                <!-- 2nd Panel -->
+                <div class="port-panel card-panel">
+                    <div class="port-card fake-bg-1">
+                        <div class="card-glass-info">
+                            <h4>Luminary Fin</h4>
+                            <span>UI/UX & Frontend</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3rd Panel -->
+                <div class="port-panel card-panel">
+                    <div class="port-card fake-bg-2">
+                        <div class="card-glass-info">
+                            <h4>Neural.cc</h4>
+                            <span>Web3 Landing Page</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4th Panel -->
+                <div class="port-panel card-panel">
+                    <div class="port-card fake-bg-3">
+                        <div class="card-glass-info">
+                            <h4>Vanguard Arch</h4>
+                            <span>Corporate Identity</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== 5. DIFERENCIAL (3D CSS LAPTOP + CANVAS) ====== -->
+        <section class="section diferencial" id="diferencial">
+            <!-- Partículas leves -->
+            <canvas id="diferencial-canvas"></canvas>
+
+            <div class="container flex-between diferencial-flex">
+                <div class="diferencial-text">
+                    <h2 class="massive-text gsap-fade-up">Não usamos<br>templates<br>genéricos.</h2>
+                    <h2 class="massive-text gsap-fade-up text-purple mt-sm">Cada projeto<br>é único.</h2>
+                </div>
+
+                <!-- MODELO 3D FEITO EM CSS PURO (Sem libs pesadas, animado com GSAP) -->
+                <div class="laptop-wrapper view-3d">
+                    <div class="laptop-3d" id="laptop-obj">
+                        <div class="laptop-screen">
+                            <div class="screen-content">
+                                <!-- Efeito de código simulado no visor -->
+                                <div class="code-line w-long"></div>
+                                <div class="code-line w-short"></div>
+                                <div class="code-line w-medium"></div>
+                                <div class="code-line w-long mt-code"></div>
+                                <div class="code-line w-short"></div>
+                                <!-- Orb brilhante no display -->
+                                <div class="glow-orb"></div>
+                            </div>
+                        </div>
+                        <div class="laptop-base">
+                            <div class="keyboard">
+                                <div class="key-grid"></div>
+                            </div>
+                            <div class="trackpad"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== 6. CTA FINAL ====== -->
+        <section class="section cta-final" id="cta">
+            <div class="container center-text pos-relative">
+                <div class="cta-glow-bg"></div>
+                <h2 class="gsap-fade-up text-white"
+                    style="font-size: clamp(3rem, 6vw, 5.5rem); letter-spacing: -3px; font-weight: 700;">Pronto para ter
+                    seu<br>site profissional?</h2>
+                <p class="gsap-fade-up sub-text mb-lg mt-sm" style="margin-left: auto; margin-right: auto;">Mude o jogo.
+                    Transforme visitantes casuais em clientes fieis imediatamente.</p>
+                <a href="https://wa.me/5548992019130?text=Ol%C3%A1%2C%20estou%20pronto%20para%20elevar%20o%20n%C3%ADvel%20da%20minha%20marca."
+                    target="_blank" class="btn btn-primary btn-huge gsap-pulse">Falar no WhatsApp <span
+                        class="arrow">→</span></a>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="container flex-between pb-sm pt-sm">
+                <p class="text-secondary" style="font-size: 0.9rem;">© 2026 Vitor Zimmermann. Excellence engineered.</p>
+                <div class="links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- Unicorn Studio Script -->
+    <script
+        type="text/javascript">!function () { var u = window.UnicornStudio; if (u && u.init) { if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", function () { u.init() }) } else { u.init() } } else { window.UnicornStudio = { isInitialized: !1 }; var i = document.createElement("script"); i.src = "https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.1.5/dist/unicornStudio.umd.js", i.onload = function () { if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", function () { UnicornStudio.init() }) } else { UnicornStudio.init() } }, (document.head || document.body).appendChild(i) } }();</script>
+    <script src="script.js"></script>
+</body>
+
+</html>
